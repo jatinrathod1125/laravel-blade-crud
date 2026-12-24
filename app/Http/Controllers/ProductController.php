@@ -26,6 +26,11 @@ class ProductController extends Controller
 
         $categories = Product::select('category')->distinct()->pluck('category');
 
+        // for live search / filter we only return table html, no full page
+        if ($request->ajax()) {
+            return view('products._table', compact('products'));
+        }
+
         return view('products.index', compact('products', 'categories'));
     }
 
@@ -80,13 +85,18 @@ class ProductController extends Controller
             ->with('success', 'Product updated successfully.');
     }
 
-    public function destroy(Product $product)
+    public function destroy(Request $request, Product $product)
     {
         if ($product->image) {
             Storage::disk('public')->delete($product->image);
         }
 
         $product->delete();
+
+        // delete button uses ajax, so return json for it
+        if ($request->ajax() || $request->expectsJson()) {
+            return response()->json(['message' => 'Product deleted successfully.']);
+        }
 
         return redirect()->route('products.index')
             ->with('success', 'Product deleted successfully.');
