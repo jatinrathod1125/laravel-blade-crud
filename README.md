@@ -1,17 +1,18 @@
 # 📦 Laravel Blade CRUD — Product Manager
 
-A simple **Product Management** application built while learning Laravel. It covers complete **CRUD operations** (Create, Read, Update, Delete) using **Blade templates** and **Tailwind CSS** — no JavaScript framework, just core Laravel concepts done properly.
+A simple **Product Management** application built while learning Laravel. It covers complete **CRUD operations** (Create, Read, Update, Delete) using **Blade templates**, **Tailwind CSS** and **jQuery** for AJAX — just core Laravel concepts done properly.
 
 I made this project to practice the fundamentals that are asked in interviews: resource controllers, form validation, Eloquent, Blade layouts, pagination and file uploads.
 
 ## ✨ Features
 
-- ✅ Product list with **search** (name / SKU / category)
-- ✅ **Category filter** + **pagination** (10 per page)
+- ✅ Product list with **live search** (jQuery AJAX, no page reload)
+- ✅ **Category filter** + **pagination** (10 per page, also via AJAX)
 - ✅ Add product with **image upload**
 - ✅ View product details page
 - ✅ Edit product (old image is deleted automatically)
-- ✅ Delete product with confirmation
+- ✅ Delete product with **AJAX** (jQuery) — row fades out, toast message shows
+- ✅ **Image preview** before upload (jQuery + FileReader)
 - ✅ **Form Request validation** with custom error messages
 - ✅ Old input stays filled when validation fails
 - ✅ Success flash messages
@@ -33,7 +34,7 @@ I made this project to practice the fundamentals that are asked in interviews: r
 ## 🛠 Tech Stack
 
 - **Backend:** Laravel 11, PHP 8.2+
-- **Frontend:** Blade, Tailwind CSS 3, Vite
+- **Frontend:** Blade, Tailwind CSS 3, jQuery 3 (CDN), Vite
 - **Database:** MySQL (SQLite also works)
 
 ## 🚀 Installation
@@ -123,6 +124,7 @@ tests/Feature/ProductCrudTest.php
 - **Pagination** — `paginate()` with `withQueryString()` so search stays on page 2
 - **File upload** — storing images in `storage/app/public`, deleting old image on update/delete
 - **Seeder & Factory** — dummy data for testing pagination
+- **jQuery AJAX** — live search with debounce, category filter and pagination without page reload (controller returns a Blade partial for AJAX requests), AJAX delete with CSRF token from meta tag, image preview with FileReader
 - **Testing** — feature tests for create, update, delete and validation
 
 ## 🧪 Run Tests
